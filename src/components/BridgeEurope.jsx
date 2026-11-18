@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -882,16 +883,15 @@ function BridgeEurope() {
               </p>
             </div>
 
-            <a
-              href="#private-access"
+            <Link
+               to="/private-access"
               className="group inline-flex items-center justify-between gap-10 border border-[#B79A69] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:bg-[#B79A69] hover:text-[#191113]"
             >
               <span>REQUEST PRIVATE ACCESS</span>
-
               <span className="text-[17px] transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

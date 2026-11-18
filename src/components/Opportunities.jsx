@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -228,10 +229,9 @@ function Opportunities() {
                         transition-all
                         duration-500
                         sm:py-8
-                        ${
-                          isActive
-                            ? "pl-5"
-                            : "pl-0"
+                        ${isActive
+                          ? "pl-5"
+                          : "pl-0"
                         }
                       `}
                     >
@@ -247,10 +247,9 @@ function Opportunities() {
                           bg-[#B79A69]
                           transition-transform
                           duration-500
-                          ${
-                            isActive
-                              ? "scale-y-100"
-                              : "scale-y-0"
+                          ${isActive
+                            ? "scale-y-100"
+                            : "scale-y-0"
                           }
                         `}
                       />
@@ -267,10 +266,9 @@ function Opportunities() {
                                 tracking-[0.16em]
                                 transition-colors
                                 duration-300
-                                ${
-                                  isActive
-                                    ? "text-[#B79A69]"
-                                    : "text-[#F5EEE7]/35"
+                                ${isActive
+                                  ? "text-[#B79A69]"
+                                  : "text-[#F5EEE7]/35"
                                 }
                               `}
                             >
@@ -288,10 +286,9 @@ function Opportunities() {
                                 tracking-[0.2em]
                                 transition-colors
                                 duration-300
-                                ${
-                                  isActive
-                                    ? "text-[#D8BF8E]"
-                                    : "text-[#F5EEE7]/45"
+                                ${isActive
+                                  ? "text-[#D8BF8E]"
+                                  : "text-[#F5EEE7]/45"
                                 }
                               `}
                             >
@@ -312,10 +309,9 @@ function Opportunities() {
                               sm:mt-5
                               lg:text-[1.7em]
                               sm:text-[2rem]
-                              ${
-                                isActive
-                                  ? "text-[#F5EEE7]"
-                                  : "text-[#F5EEE7]/55"
+                              ${isActive
+                                ? "text-[#F5EEE7]"
+                                : "text-[#F5EEE7]/55"
                               }
                             `}
                           >
@@ -333,10 +329,9 @@ function Opportunities() {
                             transition-all
                             duration-500
                             sm:block
-                            ${
-                              isActive
-                                ? "translate-x-0 text-[#B79A69] opacity-100"
-                                : "-translate-x-2 text-[#F5EEE7] opacity-0"
+                            ${isActive
+                              ? "translate-x-0 text-[#B79A69] opacity-100"
+                              : "-translate-x-2 text-[#F5EEE7] opacity-0"
                             }
                           `}
                         >
@@ -654,6 +649,89 @@ function Opportunities() {
         </div>
 
       </div>
+
+      {/* =====================================================
+    NEXT STEP — FROM OPPORTUNITY TO ACTION
+===================================================== */}
+
+      <section className="relative overflow-hidden bg-[#F5EEE7] text-[#260506]">
+        <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 md:py-28 lg:px-12 xl:px-16">
+
+          {/* HEADER */}
+          <div className="flex items-center justify-between border-b border-[#260506]/20 pb-5">
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-xs tracking-[0.16em] text-[#A06A52]">
+                05
+              </span>
+
+              <span className="h-px w-9 bg-[#B79A69]" />
+
+              <span className="text-xs font-semibold uppercase tracking-[0.22em]">
+                BEYOND THE OPPORTUNITY
+              </span>
+            </div>
+
+            <span className="hidden text-[10px] uppercase tracking-[0.2em] text-[#260506]/45 sm:block">
+              THE NEXT STEP
+            </span>
+          </div>
+
+          {/* MAIN MESSAGE */}
+          <div className="grid gap-10 py-16 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20">
+
+            <div>
+              <span className="mb-6 block text-xs font-medium uppercase tracking-[0.2em] text-[#A06A52]">
+                From Possibility to Perspective
+              </span>
+
+              <h2 className="max-w-[800px] font-serif text-[clamp(2.8rem,5.2vw,5.2rem)] leading-[1.03] tracking-[-0.045em]">
+                An opportunity is a beginning.
+                <span className="text-[#A06A52]">
+                  {" "}What follows matters.
+                </span>
+              </h2>
+            </div>
+
+            <div className="max-w-[460px] lg:pb-2">
+              <p className="text-base leading-[1.85] text-[#260506]/70 md:text-lg">
+                Explore the wider market context, or introduce your
+                interest to KHĀNATE for consideration.
+              </p>
+
+              {/* PRIMARY CTA */}
+              <Link
+                to="/private-access"
+                className="group mt-9 flex items-center justify-between bg-[#260506] px-6 py-6 text-[#F5EEE7] transition-colors duration-300 hover:bg-[#5A101C]"
+              >
+                <div>
+                  <span className="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#B79A69]">
+                    PRIVATE ACCESS
+                  </span>
+
+                  <span className="font-serif text-2xl sm:text-3xl">
+                    Discuss an Opportunity
+                  </span>
+                </div>
+
+                <span className="text-2xl transition-transform duration-300 group-hover:translate-x-2">
+                  →
+                </span>
+              </Link>
+
+              {/* SECONDARY CTA */}
+              <Link
+                to="/insights"
+                className="mt-7 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-[#260506]/60 transition-colors hover:text-[#A06A52]"
+              >
+                Explore Market Perspectives
+                <span>↗</span>
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
     </section>
   );
 }

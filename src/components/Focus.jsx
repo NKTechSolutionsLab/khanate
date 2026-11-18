@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -249,6 +250,89 @@ export default function Focus() {
           </span>
         </div>
       </div>
+
+      
+{/* =====================================================
+    NEXT CHAPTER — BRIDGEEUROPE
+===================================================== */}
+
+<section className="relative overflow-hidden bg-[#F5EEE7] text-[#260506]">
+  <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 md:py-28 lg:px-12 xl:px-16">
+
+    {/* SECTION HEADER */}
+    <div className="flex items-center justify-between border-b border-[#260506]/20 pb-5">
+      <div className="flex items-center gap-4">
+        <span className="font-mono text-xs tracking-[0.16em] text-[#A06A52]">
+          04
+        </span>
+
+        <span className="h-px w-9 bg-[#B79A69]" />
+
+        <span className="text-xs font-semibold uppercase tracking-[0.22em]">
+          BEYOND THE FOCUS
+        </span>
+      </div>
+
+      <span className="hidden text-[10px] uppercase tracking-[0.2em] text-[#260506]/45 sm:block">
+        THE NEXT CONNECTION
+      </span>
+    </div>
+
+    {/* MAIN CONTENT */}
+    <div className="grid gap-10 py-16 md:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20">
+
+      <div>
+        <span className="mb-6 block text-xs font-medium uppercase tracking-[0.2em] text-[#A06A52]">
+          FROM STRATEGY TO CONNECTION
+        </span>
+
+        <h2 className="max-w-[800px] font-serif text-[clamp(2.8rem,5.2vw,5.2rem)] leading-[1.03] tracking-[-0.045em]">
+          Focus creates direction.
+          <span className="text-[#A06A52]">
+            {" "}Connection moves it forward.
+          </span>
+        </h2>
+      </div>
+
+      <div className="max-w-[460px] lg:pb-2">
+        <p className="text-base leading-[1.85] text-[#260506]/70 md:text-lg">
+          Discover how KHĀNATE connects international interests
+          with European enterprise and strategic relationships.
+        </p>
+
+        <Link
+          to="/bridge-europe"
+          className="group mt-9 flex items-center justify-between border-y border-[#260506]/25 py-5 transition-colors duration-300 hover:border-[#A06A52]"
+        >
+          <div>
+            <span className="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#A06A52]">
+              THE CROSS-BORDER PLATFORM
+            </span>
+
+            <span className="font-serif text-2xl tracking-[-0.02em] sm:text-3xl">
+              Discover BridgeEurope™
+            </span>
+          </div>
+
+          <span className="text-2xl text-[#92764F] transition-transform duration-300 group-hover:translate-x-2">
+            →
+          </span>
+        </Link>
+
+        <Link
+          to="/opportunities"
+          className="mt-7 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.17em] text-[#260506]/55 transition-colors duration-300 hover:text-[#A06A52]"
+        >
+          Explore Opportunities
+          <span className="text-base">↗</span>
+        </Link>
+      </div>
+
+    </div>
+  </div>
+</section>
+
     </section>
+    
   );
 }

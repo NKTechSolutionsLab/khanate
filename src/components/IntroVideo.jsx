@@ -14,91 +14,69 @@ function IntroVideo({ onComplete }) {
 
     if (!overlay || !video) return;
 
-    const alreadyPlayed = sessionStorage.getItem("khanate-intro");
-
-    if (alreadyPlayed) {
-      gsap.set(overlay, {
-        display: "none",
-      });
-
+    if (sessionStorage.getItem("khanate-intro")) {
+      gsap.set(overlay, { display: "none" });
       onComplete?.();
       return;
     }
 
+    let cancelled = false;
+
     const finishIntro = () => {
       if (completedRef.current) return;
-
       completedRef.current = true;
+
+      sessionStorage.setItem("khanate-intro", "true");
 
       gsap.to(overlay, {
         opacity: 0,
         duration: 0.8,
         ease: "power2.inOut",
         onComplete: () => {
-          sessionStorage.setItem("khanate-intro", "true");
-
-          gsap.set(overlay, {
-            display: "none",
-          });
-
+          gsap.set(overlay, { display: "none" });
           onComplete?.();
         },
       });
     };
 
-    const handleEnded = () => {
-      finishIntro();
-    };
-
     const startVideo = async () => {
+      if (cancelled) return;
+
+      video.volume = 1;
+      video.muted = false;
+
       try {
-        video.muted = true;
-        video.playsInline = true;
-        video.currentTime = 0;
-
         await video.play();
-
-        console.log("KHĀNATE intro started");
+        console.log("Intro playing with sound");
       } catch (error) {
-        console.error("KHĀNATE intro playback failed:", error);
+        if (cancelled) return;
 
-        const playAfterInteraction = async () => {
-          try {
-            video.muted = false;
-            await video.play();
-          } catch (err) {
-            console.error("Playback still blocked:", err);
-            finishIntro();
-          }
-        };
+        console.warn("Audible autoplay blocked:", error);
 
-        window.addEventListener("click", playAfterInteraction, {
-          once: true,
-        });
+        video.muted = true;
 
-        window.addEventListener("touchstart", playAfterInteraction, {
-          once: true,
-        });
-
-        window.addEventListener("keydown", playAfterInteraction, {
-          once: true,
-        });
+        try {
+          await video.play();
+          console.log("Intro playing muted");
+        } catch (playError) {
+          console.error("Video playback failed:", playError);
+          finishIntro();
+        }
       }
     };
 
-    video.addEventListener("ended", handleEnded);
+    video.addEventListener("ended", finishIntro);
 
     if (video.readyState >= 2) {
       startVideo();
     } else {
-      video.addEventListener("canplay", startVideo, {
-        once: true,
-      });
+      video.addEventListener("canplay", startVideo, { once: true });
+      video.load();
     }
 
     return () => {
-      video.removeEventListener("ended", handleEnded);
-      video.removeEventListener("canplay", startVideo);
+      cancelled = true;
+      video.removeEventListener("ended", finishIntro);
     };
   }, [onComplete]);
 
@@ -109,18 +87,7 @@ function IntroVideo({ onComplete }) {
   return (
     <div
       ref={overlayRef}
-      className="
-        fixed
-        inset-0
-        z-[9999]
-        flex
-        h-[100dvh]
-        w-screen
-        items-center
-        justify-center
-        overflow-hidden
-        bg-[#130207]
-      "
+      className="fixed inset-0 z-[9999] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#130207]"
     >
       <video
         ref={videoRef}
@@ -131,21 +98,7 @@ function IntroVideo({ onComplete }) {
         preload="auto"
         controls={false}
         disablePictureInPicture
-        className="
-  h-auto
-  w-full
-  max-h-full
-  object-contain
-
-  md:h-full
-  md:w-full
-  md:object-cover
-
-  lg:h-[calc(100dvh-32px)]
-  lg:w-[calc(100vw-32px)]
-  lg:rounded-2xl
-  lg:object-contain
-"
+        className="h-auto w-full max-h-full object-contain md:h-full md:w-full md:object-cover lg:h-[calc(100dvh-32px)] lg:w-[calc(100vw-32px)] lg:rounded-2xl lg:object-contain"
       />
     </div>
   );
