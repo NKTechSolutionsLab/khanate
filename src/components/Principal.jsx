@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import img from "../images/shehzad2.png";
+import img from "../images/principal.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -100,8 +100,10 @@ function Principal() {
           "-=0.25"
         );
 
+      // SUBTLE IMAGE PARALLAX
+
       gsap.to(imageInner, {
-        yPercent: -4,
+        yPercent: -1,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -129,6 +131,7 @@ function Principal() {
 
         <div className="mb-9 flex items-center justify-between lg:mb-10">
           <div className="flex items-center gap-4">
+
             <span className="font-mono text-[11px] tracking-[0.16em] text-[#A06A52]">
               06
             </span>
@@ -138,6 +141,7 @@ function Principal() {
             <span className="text-[18px] font-semibold uppercase tracking-[0.24em]">
               THE PRINCIPAL
             </span>
+
           </div>
         </div>
 
@@ -185,29 +189,29 @@ function Principal() {
               lg:absolute
               lg:left-[7%]
               lg:top-0
-              lg:h-[610px]
+              lg:h-[650px]
               lg:w-[42%]
             "
           >
+
             <img
               ref={imageInnerRef}
               src={img}
-              alt="Shehzad Khan, Founder and Principal of KHĀNATE"
+              alt="Shehzad Khan, Founder and Managing Partner of E-Khānate WorldWide"
               className="
                 absolute
                 inset-0
-                h-[108%]
+                h-full
                 w-full
                 object-cover
-                object-[50%_12%]
+                object-top
                 transition-transform
                 duration-[1200ms]
                 ease-out
-                group-hover:scale-[1.02]
-
-                lg:object-center
+                group-hover:scale-[1.01]
               "
             />
+
 
             {/* IMAGE WASH */}
 
@@ -217,14 +221,17 @@ function Principal() {
             {/* PORTRAIT IDENTITY */}
 
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+
               <div className="flex items-end justify-between gap-5">
 
                 <div>
+
                   <span className="text-[14px] font-semibold uppercase tracking-[0.22em] text-[#D8BF8E] sm:text-[11px]">
-                    FOUNDER & PRINCIPAL
+                    FOUNDER & MANAGING PARTNER
                   </span>
 
                   <div className="mt-3 h-px w-10 bg-[#B79A69]" />
+
                 </div>
 
                 <span className="font-mono text-[10px] tracking-[0.16em] text-[#F5EEE7]/45">
@@ -232,7 +239,9 @@ function Principal() {
                 </span>
 
               </div>
+
             </div>
+
           </div>
 
 
@@ -261,9 +270,11 @@ function Principal() {
               lg:pl-3
             "
           >
+
             <div className="flex items-end justify-between gap-4">
 
               <div>
+
                 <span
                   className="
                     block
@@ -298,6 +309,7 @@ function Principal() {
                 >
                   Khan
                 </span>
+
               </div>
 
               {/* MOBILE EDITORIAL INDEX */}
@@ -307,11 +319,13 @@ function Principal() {
               </span>
 
             </div>
+
           </div>
 
 
           {/* =======================================================
               INFORMATION PANEL
+              Normal document flow prevents section overlap.
           ======================================================== */}
 
           <div
@@ -329,10 +343,9 @@ function Principal() {
               sm:px-9
               sm:py-10
 
-              lg:absolute
-              lg:right-0
-              lg:top-[166px]
-              lg:mt-0
+              lg:relative
+              lg:ml-auto
+              lg:mt-[166px]
               lg:w-[57%]
               lg:px-11
               lg:py-11
@@ -368,35 +381,47 @@ function Principal() {
                 lg:text-[3.95rem]
               "
             >
-              Relationships
+              Building bridges
               <br />
-              begin with
+              between Latvia,
+
               <span className="text-[#B79A69]">
                 {" "}
-                trust.
+                Europe and the world.
               </span>
+
             </h2>
 
 
             {/* =====================================================
                 MOBILE CONTENT
-                ===================================================== */}
+            ====================================================== */}
 
             <div className="mt-7 lg:hidden">
 
               <div className="border-t border-[#E8DDD3]/10 pt-6">
 
                 <p className="text-[17px] leading-[1.75] text-[#D4C3BA]/75">
-                  KHĀNATE was founded on the belief that meaningful
-                  opportunities are built through trusted relationships,
-                  informed perspective and disciplined access.
+                  Shehzad Khan is an international business strategist and
+                  ecosystem builder with more than 25 years of global business
+                  experience. His work focuses on positioning Latvia as a
+                  gateway to the European Union for entrepreneurs, innovative
+                  companies and investors.
                 </p>
 
                 <p className="mt-4 text-[18px] leading-[1.75] text-[#D4C3BA]/75">
-                  As Founder and Principal, the focus is on connecting
-                  capital, businesses and strategic relationships across
-                  Europe and international markets — identifying
-                  opportunities where alignment can create lasting value.
+                  He is Managing Partner of SIA E-Khānate WorldWide and Founder
+                  of Bridge2Europe™. He is a Former Ambassador of MISSION
+                  Latvia and currently mentors through LIAA’s Business Growth
+                  Program. He is also Strategic Advisor at SIA AiFlo
+                  Technologies.
+                </p>
+
+                <p className="mt-4 text-[17px] leading-[1.75] text-[#D4C3BA]/75">
+                  He holds an Executive MBA in Strategic Management and Market
+                  Research, with professional experience across Dubai, Oman,
+                  Saudi Arabia and Kuwait. He has been based in Latvia since
+                  2018.
                 </p>
 
               </div>
@@ -460,19 +485,19 @@ function Principal() {
                 <div className="flex items-center justify-between">
 
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F1E7DC]/60">
-                    CAPITAL
+                    ADVISORY
                   </span>
 
                   <span className="h-3 w-px bg-[#F1E7DC]/15" />
 
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F1E7DC]/60">
-                    CONNECTIONS
+                    EU MARKET ENTRY
                   </span>
 
                   <span className="h-3 w-px bg-[#F1E7DC]/15" />
 
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F1E7DC]/60">
-                    OPPORTUNITY
+                    PARTNERSHIPS
                   </span>
 
                 </div>
@@ -484,23 +509,33 @@ function Principal() {
 
             {/* =====================================================
                 DESKTOP CONTENT
-                ===================================================== */}
+            ====================================================== */}
 
             <div className="mt-7 hidden gap-6 lg:grid lg:grid-cols-[1.25fr_0.75fr] lg:gap-8">
 
               <div>
 
                 <p className="text-[17px] leading-[1.75] text-[#D4C3BA]/75 lg:text-[18px]">
-                  KHĀNATE was founded on the belief that meaningful
-                  opportunities are built through trusted relationships,
-                  informed perspective and disciplined access.
+                  Shehzad Khan is an international business strategist and
+                  ecosystem builder with more than 25 years of global business
+                  experience. His work focuses on positioning Latvia as a
+                  gateway to the European Union for entrepreneurs, innovative
+                  companies and investors.
                 </p>
 
                 <p className="mt-4 text-[18px] leading-[1.75] text-[#D4C3BA]/75 lg:text-[17px]">
-                  As Founder and Principal, the focus is on connecting
-                  capital, businesses and strategic relationships across
-                  Europe and international markets — identifying
-                  opportunities where alignment can create lasting value.
+                  He is Managing Partner of SIA E-Khānate WorldWide and Founder
+                  of Bridge2Europe™. He is a Former Ambassador of MISSION
+                  Latvia and currently mentors through LIAA’s Business Growth
+                  Program. He is also Strategic Advisor at SIA AiFlo
+                  Technologies.
+                </p>
+
+                <p className="mt-4 text-[17px] leading-[1.75] text-[#D4C3BA]/75 lg:text-[17px]">
+                  He holds an Executive MBA in Strategic Management and Market
+                  Research, with professional experience across Dubai, Oman,
+                  Saudi Arabia and Kuwait. He has been based in Latvia since
+                  2018.
                 </p>
 
               </div>
@@ -538,19 +573,19 @@ function Principal() {
             <div className="mt-8 hidden flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#E8DDD3]/10 pt-5 lg:flex">
 
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F1E7DC]/60">
-                CAPITAL
+                ADVISORY
               </span>
 
               <span className="h-3 w-px bg-[#F1E7DC]/15" />
 
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F1E7DC]/60">
-                CONNECTIONS
+                EU MARKET ENTRY
               </span>
 
               <span className="h-3 w-px bg-[#F1E7DC]/15" />
 
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F1E7DC]/60">
-                OPPORTUNITY
+                PARTNERSHIPS
               </span>
 
             </div>
